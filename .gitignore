@@ -1,0 +1,7 @@
+JUCE/
+build/
+dist/
+tests/*.exe
+tests/*.obj
+web/downloads/
+.vercel

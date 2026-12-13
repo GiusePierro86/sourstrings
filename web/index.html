@@ -1,0 +1,144 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>SOURSTRINGS — cosmic acid guitar mangler</title>
+<meta name="description" content="Sourstrings: a free VST3 guitar effect with 108 spacey, acid, laser and alien effects, from mild to totally sour.">
+<style>
+  :root { --y:#ffd60a; --yl:#fff27a; --p:#ff3ea5; --hp:#ff0080; --dp:#b0005c; --ink:#2a0a1e; }
+  * { box-sizing:border-box; }
+  body { margin:0; font-family: "Arial Black", "Segoe UI", system-ui, sans-serif; color:var(--ink);
+    background: radial-gradient(circle, #ff3ea522 2px, transparent 2.5px) 0 0/18px 18px, linear-gradient(var(--yl), var(--y)); min-height:100vh; }
+  .wrap { max-width:1100px; margin:0 auto; padding:28px 20px 60px; }
+  h1 { font-size:clamp(48px, 11vw, 120px); margin:0; color:var(--hp); letter-spacing:-2px;
+    text-shadow: 2px 2px 0 var(--ink), 4px 4px 0 var(--ink), 6px 6px 0 var(--ink), 8px 8px 0 var(--ink); }
+  .tag { color:var(--dp); font-size:18px; margin:10px 0 28px; letter-spacing:2px; }
+  .panel { background:var(--p); border:3px solid var(--ink); border-radius:18px; box-shadow:6px 6px 0 var(--ink); padding:22px; margin-bottom:28px; }
+  .panel.lite { background:var(--yl); }
+  .hero { display:grid; grid-template-columns: 1.3fr 1fr; gap:24px; align-items:center; }
+  @media (max-width:800px){ .hero { grid-template-columns:1fr; } }
+  .hero p { font-family: system-ui, sans-serif; font-size:18px; line-height:1.5; margin:0 0 16px; font-weight:600; }
+  .btn { display:inline-block; background:var(--y); color:var(--ink); border:3px solid var(--ink); border-radius:12px; box-shadow:4px 4px 0 var(--ink);
+    padding:14px 22px; font-size:18px; text-decoration:none; margin:6px 10px 6px 0; cursor:pointer; font-family:inherit; }
+  .btn:active { transform:translate(3px,3px); box-shadow:1px 1px 0 var(--ink); }
+  .btn.pink { background:var(--hp); color:var(--yl); }
+  canvas { width:100%; aspect-ratio:1; background:radial-gradient(#3a0a3a, var(--ink)); border:3px solid var(--ink); border-radius:16px; display:block; }
+  h2 { font-size:30px; margin:0 0 14px; }
+  .knobs { display:flex; flex-wrap:wrap; gap:10px; font-family:system-ui, sans-serif; }
+  .knobs span { background:var(--y); border:2px solid var(--ink); border-radius:999px; padding:6px 14px; font-weight:800; }
+  .knobs span b { color:var(--hp); }
+  .tiers { display:grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap:18px; }
+  .tier h3 { margin:0 0 8px; padding:6px 12px; border:2px solid var(--ink); border-radius:10px; display:inline-block; }
+  .tier ol { margin:0; padding:0; list-style:none; font-family:system-ui, sans-serif; font-weight:700; font-size:15px; }
+  .tier li { padding:3px 0; border-bottom:1px dashed #2a0a1e44; display:flex; gap:10px; }
+  .tier li i { font-style:normal; color:var(--hp); min-width:30px; }
+  .meter { height:16px; border:2px solid var(--ink); border-radius:8px; background:linear-gradient(90deg, var(--y), var(--hp)); margin:8px 0 18px; }
+  code { background:var(--ink); color:var(--y); padding:2px 8px; border-radius:6px; font-size:14px; }
+  ol.steps { font-family:system-ui, sans-serif; font-weight:600; font-size:17px; line-height:1.7; }
+  footer { font-family:system-ui, sans-serif; font-weight:700; color:var(--dp); text-align:center; }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <h1>SOURSTRINGS</h1>
+  <div class="tag">COSMIC ACID GUITAR MANGLER // 108 FX // VST3 FOR WINDOWS</div>
+
+  <div class="panel hero">
+    <div>
+      <p>Plug your guitar into deep space. Sourstrings is a VST3 effect with <b>108 effects</b>: shimmering void reverbs, laser zaps,
+         acid squelch filters, alien voices, black holes, glitch stutters and total chaos. They go from mild space to fully sour.</p>
+      <a class="btn pink" href="/downloads/Sourstrings-win64.zip">DOWNLOAD FOR WINDOWS</a>
+      <a class="btn" href="https://github.com/GiusePierro86/sourstrings">SOURCE ON GITHUB</a>
+      <button class="btn" id="pew">PEW!</button>
+    </div>
+    <canvas id="space" width="600" height="600"></canvas>
+  </div>
+
+  <div class="panel lite">
+    <h2>11 knobs + freeze</h2>
+    <div class="knobs">
+      <span><b>WEIRD</b> how far each effect goes</span><span><b>RATE</b> LFO / laser / stutter speed</span>
+      <span><b>DEPTH</b> modulation amount</span><span><b>SPACE</b> reverb size &amp; amount</span>
+      <span><b>FEEDBACK</b> echo &amp; flanger loops</span><span><b>DRIVE</b> grit</span>
+      <span><b>PITCH</b> ±12 semitones on everything</span><span><b>CHAOS</b> random modulation</span>
+      <span><b>TONE</b> darkness</span><span><b>MIX</b> dry / wet</span><span><b>OUTPUT</b> level</span>
+      <span><b>FREEZE</b> infinite drone</span>
+    </div>
+  </div>
+
+  <div class="panel lite">
+    <h2>The 108 effects</h2>
+    <div class="meter" title="weirdness: low to high"></div>
+    <div class="tiers" id="tiers"></div>
+  </div>
+
+  <div class="panel lite">
+    <h2>Install</h2>
+    <ol class="steps">
+      <li>Download and unzip <code>Sourstrings-win64.zip</code>.</li>
+      <li>Right-click <code>install.ps1</code> → <b>Run with PowerShell</b> (it asks for admin), or copy <code>Sourstrings.vst3</code> into <code>C:\Program Files\Common Files\VST3</code>.</li>
+      <li>Rescan plugins in your DAW, then put <b>Sourstrings</b> on your guitar track.</li>
+      <li>No DAW? Run <code>Sourstrings.exe</code> (standalone) and pick your audio interface in Options.</li>
+    </ol>
+  </div>
+
+  <footer>made sour with love · free &amp; open source</footer>
+</div>
+<script>
+const FX = [{"n": 1, "name": "Moon Hall", "tier": 0}, {"n": 2, "name": "Star Shimmer", "tier": 0}, {"n": 3, "name": "Satellite Echo", "tier": 0}, {"n": 4, "name": "Ion Chorus", "tier": 0}, {"n": 5, "name": "Comet Flange", "tier": 0}, {"n": 6, "name": "Orbit Phase", "tier": 0}, {"n": 7, "name": "Space Tape", "tier": 0}, {"n": 8, "name": "Deep Orbit", "tier": 0}, {"n": 9, "name": "Halo", "tier": 0}, {"n": 10, "name": "Backwards Moon", "tier": 0}, {"n": 11, "name": "Spiral Arm", "tier": 0}, {"n": 12, "name": "Acid Rain", "tier": 0}, {"n": 13, "name": "Acid Drip", "tier": 0}, {"n": 14, "name": "Robot Mouth", "tier": 0}, {"n": 15, "name": "Random Stars", "tier": 0}, {"n": 16, "name": "Ring Bells", "tier": 0}, {"n": 17, "name": "Barber Pole", "tier": 0}, {"n": 18, "name": "Pew Pew", "tier": 0}, {"n": 19, "name": "Laser Ping", "tier": 0}, {"n": 20, "name": "Folded Sun", "tier": 0}, {"n": 21, "name": "8-Bit Moon", "tier": 0}, {"n": 22, "name": "Metal Tube", "tier": 0}, {"n": 23, "name": "Stutter Star", "tier": 0}, {"n": 24, "name": "Frozen Comet", "tier": 0}, {"n": 25, "name": "Alien Hello", "tier": 0}, {"n": 26, "name": "Event Horizon", "tier": 0}, {"n": 27, "name": "Chaos Seed", "tier": 0}, {"n": 28, "name": "Crater Hall", "tier": 1}, {"n": 29, "name": "Angel Dust", "tier": 1}, {"n": 30, "name": "Orbit Bounce", "tier": 1}, {"n": 31, "name": "Plasma Choir", "tier": 1}, {"n": 32, "name": "Jet Stream", "tier": 1}, {"n": 33, "name": "Rings of Saturn", "tier": 1}, {"n": 34, "name": "Zero-G Wobble", "tier": 1}, {"n": 35, "name": "Low Gravity", "tier": 1}, {"n": 36, "name": "Fairy Dust", "tier": 1}, {"n": 37, "name": "Time Rewind", "tier": 1}, {"n": 38, "name": "Rising Galaxy", "tier": 1}, {"n": 39, "name": "Sour Wah", "tier": 1}, {"n": 40, "name": "Toxic Bubble", "tier": 1}, {"n": 41, "name": "Talking Nebula", "tier": 1}, {"n": 42, "name": "Data Rain", "tier": 1}, {"n": 43, "name": "Metal Moon", "tier": 1}, {"n": 44, "name": "Doppler Drift", "tier": 1}, {"n": 45, "name": "Laser Tag", "tier": 1}, {"n": 46, "name": "Photon Swarm", "tier": 1}, {"n": 47, "name": "Plasma Fuzz", "tier": 1}, {"n": 48, "name": "Pixel Galaxy", "tier": 1}, {"n": 49, "name": "Space Pipe", "tier": 1}, {"n": 50, "name": "Glitch Orbit", "tier": 1}, {"n": 51, "name": "Ice Planet", "tier": 1}, {"n": 52, "name": "UFO Landing", "tier": 1}, {"n": 53, "name": "Spaghettify", "tier": 1}, {"n": 54, "name": "Quantum Foam", "tier": 1}, {"n": 55, "name": "Nebula Cathedral", "tier": 2}, {"n": 56, "name": "Supernova Choir", "tier": 2}, {"n": 57, "name": "Pulsar Ping", "tier": 2}, {"n": 58, "name": "Twin Suns", "tier": 2}, {"n": 59, "name": "Warp Tunnel", "tier": 2}, {"n": 60, "name": "Phase Vortex", "tier": 2}, {"n": 61, "name": "Melting Cassette", "tier": 2}, {"n": 62, "name": "Gas Giant", "tier": 2}, {"n": 63, "name": "Crystal Spire", "tier": 2}, {"n": 64, "name": "Reverse Cosmos", "tier": 2}, {"n": 65, "name": "Escher Stairs", "tier": 2}, {"n": 66, "name": "Lemon Squelch", "tier": 2}, {"n": 67, "name": "Squelch Bomb", "tier": 2}, {"n": 68, "name": "Martian Choir", "tier": 2}, {"n": 69, "name": "Glitch Computer", "tier": 2}, {"n": 70, "name": "Clang Station", "tier": 2}, {"n": 71, "name": "Endless Riser", "tier": 2}, {"n": 72, "name": "Death Ray", "tier": 2}, {"n": 73, "name": "Blaster Squadron", "tier": 2}, {"n": 74, "name": "Solar Flare", "tier": 2}, {"n": 75, "name": "Broken Satellite", "tier": 2}, {"n": 76, "name": "Robot Throat", "tier": 2}, {"n": 77, "name": "Time Shatter", "tier": 2}, {"n": 78, "name": "Cryo Sleep", "tier": 2}, {"n": 79, "name": "Abduction", "tier": 2}, {"n": 80, "name": "Hawking Radiation", "tier": 2}, {"n": 81, "name": "Multiverse", "tier": 2}, {"n": 82, "name": "Infinite Void", "tier": 3}, {"n": 83, "name": "Heaven Overflow", "tier": 3}, {"n": 84, "name": "Echo Singularity", "tier": 3}, {"n": 85, "name": "Clone Army", "tier": 3}, {"n": 86, "name": "Hyperdrive Rip", "tier": 3}, {"n": 87, "name": "Wormhole Spin", "tier": 3}, {"n": 88, "name": "Gravity Sickness", "tier": 3}, {"n": 89, "name": "Core Collapse", "tier": 3}, {"n": 90, "name": "Glass Galaxy", "tier": 3}, {"n": 91, "name": "Entropy Undo", "tier": 3}, {"n": 92, "name": "Infinite Climb", "tier": 3}, {"n": 93, "name": "Acid Bath", "tier": 3}, {"n": 94, "name": "Acid Meltdown", "tier": 3}, {"n": 95, "name": "Screaming Planet", "tier": 3}, {"n": 96, "name": "Broken AI", "tier": 3}, {"n": 97, "name": "Tin Can Galaxy", "tier": 3}, {"n": 98, "name": "Alien Siren", "tier": 3}, {"n": 99, "name": "Laser Storm", "tier": 3}, {"n": 100, "name": "Ion Cannon Barrage", "tier": 3}, {"n": 101, "name": "Fusion Reactor", "tier": 3}, {"n": 102, "name": "Dead Signal", "tier": 3}, {"n": 103, "name": "Resonance Cascade", "tier": 3}, {"n": 104, "name": "Reality Crash", "tier": 3}, {"n": 105, "name": "Absolute Zero", "tier": 3}, {"n": 106, "name": "Probe Voice", "tier": 3}, {"n": 107, "name": "Singularity Feast", "tier": 3}, {"n": 108, "name": "TOTAL SOUR", "tier": 3}];
+const TIERS = [["SPACE","#7ff6ff"],["COSMIC","#b98bff"],["ACID","#9dff3a"],["MELTDOWN","#ff0080"]];
+const tiersEl = document.getElementById("tiers");
+TIERS.forEach(([name, col], t) => {
+  const d = document.createElement("div"); d.className = "tier";
+  d.innerHTML = `<h3 style="background:${col}">${name}</h3><ol>` +
+    FX.filter(f => f.tier === t).map(f => `<li><i>${String(f.n).padStart(3,"0")}</i>${f.name}</li>`).join("") + "</ol>";
+  tiersEl.appendChild(d);
+});
+
+// starfield + sour planet
+const cv = document.getElementById("space"), g = cv.getContext("2d");
+const stars = Array.from({length:160}, () => ({x:Math.random()*2-1, y:Math.random()*2-1, z:Math.random()}));
+let ph = 0, boost = 0;
+function frame() {
+  const W = cv.width, H = cv.height, cx = W/2, cy = H/2;
+  g.fillStyle = "rgba(42,10,30,0.35)"; g.fillRect(0,0,W,H);
+  boost *= 0.94; ph += 0.03 + boost*0.2;
+  for (const s of stars) {
+    s.z -= 0.006 + boost*0.05;
+    if (s.z <= 0.02) Object.assign(s, {x:Math.random()*2-1, y:Math.random()*2-1, z:1});
+    const px = cx + s.x/s.z*W*0.18, py = cy + s.y/s.z*H*0.18, r = (1-s.z)*4+0.5;
+    g.fillStyle = (Math.round(s.x*100)&1) ? "#ffd60a" : "#ff3ea5";
+    g.beginPath(); g.arc(px, py, r, 0, 7); g.fill();
+  }
+  if (boost > 0.05) for (let i = 0; i < 6; i++) {
+    const a = ph*(0.7+i*0.31) + i*1.7; g.strokeStyle = i&1 ? "#ff0080" : "#ffd60a"; g.lineWidth = 2 + boost*6;
+    g.beginPath(); g.moveTo(cx, cy); g.lineTo(cx + Math.cos(a)*W, cy + Math.sin(a)*W); g.stroke();
+  }
+  const pr = H*(0.17 + boost*0.1);
+  g.beginPath();
+  for (let i = 0; i <= 64; i++) { const a = i/64*Math.PI*2, w = 1 + (0.05+boost*0.2)*Math.sin(a*5 + ph*2);
+    const x = cx + Math.cos(a)*pr*w, y = cy + Math.sin(a)*pr*w; i ? g.lineTo(x,y) : g.moveTo(x,y); }
+  const grad = g.createRadialGradient(cx-pr*0.4, cy-pr*0.4, 4, cx, cy, pr*1.2);
+  grad.addColorStop(0, "#fff27a"); grad.addColorStop(1, "#ff0080");
+  g.fillStyle = grad; g.fill(); g.lineWidth = 4; g.strokeStyle = "#2a0a1e"; g.stroke();
+  g.strokeStyle = "#ff3ea5"; g.lineWidth = 5; g.beginPath(); g.ellipse(cx, cy, pr*1.8, pr*0.6, 0, 0, 7); g.stroke();
+  requestAnimationFrame(frame);
+}
+frame();
+
+// a tiny laser so you get the idea
+let ac;
+document.getElementById("pew").onclick = () => {
+  ac = ac || new AudioContext();
+  boost = 1;
+  for (let k = 0; k < 3; k++) {
+    const t = ac.currentTime + k*0.13, o = ac.createOscillator(), gn = ac.createGain();
+    o.type = "sawtooth"; o.frequency.setValueAtTime(4200, t); o.frequency.exponentialRampToValueAtTime(80, t+0.35);
+    gn.gain.setValueAtTime(0.18, t); gn.gain.exponentialRampToValueAtTime(0.001, t+0.38);
+    o.connect(gn).connect(ac.destination); o.start(t); o.stop(t+0.4);
+  }
+};
+</script>
+</body>
+</html>
